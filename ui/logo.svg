@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 100" width="950" height="500" role="img" aria-label="Qdek logo">
-  <rect width="190" height="100" fill="#0a0a0a"/>
-  <path d="M96 18 H128 A32 32 0 0 1 128 82 H96" fill="none" stroke="#ffffff" stroke-width="15" stroke-linecap="round"/>
-  <circle cx="55" cy="50" r="32" fill="none" stroke="#0a0a0a" stroke-width="24"/>
-  <path d="M60 62 L80 82" fill="none" stroke="#0a0a0a" stroke-width="24" stroke-linecap="round"/>
-  <circle cx="55" cy="50" r="32" fill="none" stroke="#ffffff" stroke-width="15"/>
-  <path d="M60 62 L80 82" fill="none" stroke="#ffffff" stroke-width="15" stroke-linecap="round"/>
-  
-</svg>
