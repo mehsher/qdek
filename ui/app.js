@@ -1119,6 +1119,8 @@
   }
 
   const REPO_URL = "https://github.com/mehsher/qdek";
+  const WORKS_AUTO_REDIRECT_MS = 3000;
+  let worksAutoTimer = null;
 
   function syncWorksButtons() {
     document.querySelectorAll(".btn-works").forEach((btn) => {
@@ -1128,22 +1130,33 @@
   }
 
   function resetWorksStage() {
+    if (worksAutoTimer !== null) {
+      clearTimeout(worksAutoTimer);
+      worksAutoTimer = null;
+    }
     if (!state.worksStageStar) return;
     state.worksStageStar = false;
     syncWorksButtons();
   }
 
+  async function triggerWorksRedirect() {
+    resetWorksStage();
+    await api().open_url(REPO_URL);
+  }
+
   async function handleWorksClick(e) {
     e.stopPropagation();
     if (state.worksStageStar) {
-      resetWorksStage();
-      await api().open_url(REPO_URL);
+      await triggerWorksRedirect();
       return;
     }
     state.worksStageStar = true;
     syncWorksButtons();
-    await api().submit_feedback("works");
-    showToast("Details copied, paste them in the GitHub form");
+    worksAutoTimer = setTimeout(() => {
+      if (state.worksStageStar) {
+        triggerWorksRedirect();
+      }
+    }, WORKS_AUTO_REDIRECT_MS);
   }
 
   async function handleBugClick(e) {

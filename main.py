@@ -459,7 +459,6 @@ class BridgeAPI:
 
     def submit_feedback(self, kind: str) -> dict[str, Any]:
         urls = {
-            "works": "https://github.com/mehsher/qdek/issues/new?template=works_on_my_laptop.yml",
             "bug": "https://github.com/mehsher/qdek/issues/new?template=bug_report.yml",
         }
         url = urls.get(kind)
