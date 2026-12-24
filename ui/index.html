@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qdek</title>
+  <link rel="icon" type="image/png" href="qdek-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Minimalist Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="qdek-logo.png" alt="Qdek" class="brand-logo" />
+        <div class="brand-name">Qdek</div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-view="live">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="5" width="18" height="14" rx="3" />
+            <line x1="8" y1="8.5" x2="16" y2="8.5" />
+            <line x1="18" y1="9.5" x2="18" y2="14.5" />
+          </svg>
+          <span>Live Pad</span>
+        </button>
+        <button class="nav-item" data-view="calibrate">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 9V6a2 2 0 0 1 2-2h3M15 4h3a2 2 0 0 1 2 2v3M20 15v3a2 2 0 0 1-2 2h-3M9 20H6a2 2 0 0 1-2-2v-3" />
+            <circle cx="12" cy="12" r="2.2" />
+          </svg>
+          <span>Calibrate</span>
+        </button>
+        <button class="nav-item" data-view="controls">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <line x1="4" y1="8" x2="20" y2="8" />
+            <circle cx="9" cy="8" r="2" fill="currentColor" />
+            <line x1="4" y1="16" x2="20" y2="16" />
+            <circle cx="15" cy="16" r="2" fill="currentColor" />
+          </svg>
+          <span>Controls</span>
+        </button>
+        <button class="nav-item" data-view="system">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09c-.74.02-1.25.44-1.51 1z" />
+          </svg>
+          <span>Settings</span>
+        </button>
+        <button class="nav-item" data-view="about">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="9" />
+            <line x1="12" y1="11" x2="12" y2="16" />
+            <circle cx="12" cy="8" r="0.8" fill="currentColor" />
+          </svg>
+          <span>About</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="hold-hint">
+          <span class="hint-label">Hold Key</span>
+          <kbd class="keycap" id="sidebar-keycap">Left Ctrl</kbd>
+        </div>
+        <button class="master-toggle on" id="master-toggle" title="Pause or resume edge controls">
+          <span class="status-dot"></span>
+          <span id="master-toggle-label">Active</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main">
+      <!-- VIEW: LIVE PAD -->
+      <section class="view active" id="view-live">
+        <header class="view-header">
+          <div>
+            <h1>Live Pad</h1>
+            <p class="subtitle">1:1 physical mirror synced directly to your laptop trackpad.</p>
+          </div>
+          <div class="state-pill" id="live-state-pill">
+            <span class="pill-dot"></span>
+            <span id="live-state-text">Ready</span>
+          </div>
+        </header>
+
+        <div class="pad-stage">
+          <div class="pad-meta-bar">
+            <span class="mono-chip" id="device-chip">Detecting Precision Touchpad…</span>
+            <span class="mono-chip" id="dims-chip">— × — mm</span>
+            <span class="mono-chip" id="hz-chip">0 Hz</span>
+          </div>
+
+          <div class="pad-canvas-wrap" id="live-pad-wrap">
+            <canvas id="live-canvas"></canvas>
+          </div>
+
+          <div class="live-readout-row">
+            <div class="readout-item">
+              <span class="ro-label">Contact</span>
+              <span class="ro-val mono" id="ro-coords">— , — mm</span>
+            </div>
+            <div class="readout-divider"></div>
+            <div class="readout-item">
+              <span class="ro-label">Zone</span>
+              <span class="ro-val" id="ro-zone">Idle</span>
+            </div>
+            <div class="readout-divider"></div>
+            <div class="readout-item">
+              <span class="ro-label">Last Action</span>
+              <span class="ro-val accent" id="ro-action">—</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="edge-legend" id="live-legend"></div>
+        <div class="corner-legend" id="live-corners-legend"></div>
+      </section>
+
+      <!-- VIEW: CALIBRATE -->
+      <section class="view" id="view-calibrate">
+        <header class="view-header">
+          <div>
+            <h1>Calibrate</h1>
+            <p class="subtitle">Drag the four inner lines directly on your trackpad copy, or run guided seam calibration.</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn ghost" id="btn-reset-cal">Reset Bounds</button>
+            <button class="btn primary" id="btn-guided-cal">Guided Seam Calibrate</button>
+          </div>
+        </header>
+
+        <!-- Guided Calibration Banner -->
+        <div class="guided-banner hidden" id="guided-banner">
+          <div class="guided-info">
+            <span class="guided-step" id="guided-step-badge">1 / 4</span>
+            <div>
+              <div class="guided-title" id="guided-title">Slide along the TOP physical seam</div>
+              <div class="guided-sub" id="guided-sub">Rest your finger tightly against the laptop body seam and slide left to right.</div>
+            </div>
+          </div>
+          <div class="guided-actions">
+            <button class="btn ghost" id="btn-guided-cancel">Cancel</button>
+            <button class="btn primary" id="btn-guided-next">Next Edge</button>
+          </div>
+        </div>
+
+        <div class="cal-layout">
+          <div class="cal-pad-col">
+            <div class="pad-canvas-wrap interactive" id="cal-pad-wrap">
+              <canvas id="cal-canvas"></canvas>
+            </div>
+            <p class="micro-hint">Four edges act as slide strips and four corners act as tap buttons. Center remains normal trackpad.</p>
+          </div>
+
+          <div class="cal-controls-col">
+            <div class="panel">
+              <div class="panel-title">Edge Strip Width</div>
+              <div class="slider-group">
+                <div class="slider-row">
+                  <label>Top</label>
+                  <input type="range" min="4" max="28" step="0.5" id="sl-strip-top" />
+                  <span class="mono val" id="val-strip-top">14%</span>
+                </div>
+                <div class="slider-row">
+                  <label>Bottom</label>
+                  <input type="range" min="4" max="28" step="0.5" id="sl-strip-bottom" />
+                  <span class="mono val" id="val-strip-bottom">14%</span>
+                </div>
+                <div class="slider-row">
+                  <label>Left</label>
+                  <input type="range" min="4" max="28" step="0.5" id="sl-strip-left" />
+                  <span class="mono val" id="val-strip-left">11%</span>
+                </div>
+                <div class="slider-row">
+                  <label>Right</label>
+                  <input type="range" min="4" max="28" step="0.5" id="sl-strip-right" />
+                  <span class="mono val" id="val-strip-right">11%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-title">Corner Button Size</div>
+              <div class="slider-group">
+                <div class="slider-row">
+                  <label>Corner Size</label>
+                  <input type="range" min="8" max="32" step="1" id="sl-corner-dz" />
+                  <span class="mono val" id="val-corner-dz">16%</span>
+                </div>
+              </div>
+              <div class="bounds-readout mono" id="bounds-readout">
+                Active bounds: X [0%, 100%] · Y [0%, 100%]
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: CONTROLS -->
+      <section class="view" id="view-controls">
+        <header class="view-header">
+          <div>
+            <h1>Controls &amp; Hotkeys</h1>
+            <p class="subtitle">Choose the hold key, map the 4 edge slide strips, and assign the 4 corner buttons.</p>
+          </div>
+        </header>
+
+        <!-- Hold Key Card -->
+        <div class="panel hotkey-panel">
+          <div class="hotkey-main">
+            <div>
+              <div class="panel-title">Activation Hold Key</div>
+              <p class="panel-desc">Hold this key to turn the four edges into controls. Release to return to normal trackpad.</p>
+            </div>
+            <div class="hotkey-capture-box">
+              <kbd class="keycap lg" id="hk-display">Left Ctrl</kbd>
+              <button class="btn secondary" id="btn-record-key">Record Key</button>
+            </div>
+          </div>
+
+          <div class="quick-pills" id="hk-presets"></div>
+
+          <div class="hotkey-options">
+            <label class="switch-row">
+              <span>Suppress hold key while active (prevents Ctrl+scroll zoom or CapsLock toggle)</span>
+              <input type="checkbox" class="toggle" id="opt-suppress-key" />
+            </label>
+            <label class="switch-row">
+              <span>Freeze cursor for entire key hold (recommended)</span>
+              <input type="checkbox" class="toggle" id="opt-suppress-cursor-mode" />
+            </label>
+            <label class="switch-row">
+              <span>Allow external USB / Bluetooth mouse while holding key</span>
+              <input type="checkbox" class="toggle" id="opt-allow-ext-mouse" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Pause / Resume Shortcut Card -->
+        <div class="panel hotkey-panel">
+          <div class="hotkey-main">
+            <div>
+              <div class="panel-title">Pause / Resume Shortcut</div>
+              <p class="panel-desc">Enable a global keyboard shortcut to quickly pause or resume Qdek.</p>
+            </div>
+            <div class="hotkey-capture-box">
+              <kbd class="keycap lg" id="pause-hk-display">Ctrl+Shift+P</kbd>
+              <button class="btn secondary" id="btn-record-pause-key">Record Shortcut</button>
+            </div>
+          </div>
+          <div class="hotkey-options">
+            <label class="switch-row">
+              <span>Enable shortcut to pause or resume controls</span>
+              <input type="checkbox" class="toggle" id="opt-pause-hk-enabled" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Profiles -->
+        <div class="preset-bar">
+          <span class="preset-label">Quick Presets</span>
+          <div class="preset-pills" id="preset-pills"></div>
+        </div>
+
+        <!-- 4 Edge Slide Cards -->
+        <div class="section-heading">Edge Slide Strips</div>
+        <div class="edges-grid" id="edges-grid"></div>
+
+        <!-- 4 Corner Button Cards -->
+        <div class="section-heading">Corner Buttons</div>
+        <div class="corners-grid" id="corners-grid"></div>
+      </section>
+
+      <!-- VIEW: SETTINGS -->
+      <section class="view" id="view-system">
+        <header class="view-header">
+          <div>
+            <h1>Settings</h1>
+            <p class="subtitle">Run on startup, background behavior, feedback, and hardware telemetry.</p>
+          </div>
+        </header>
+
+        <div class="system-grid">
+          <div class="panel">
+            <div class="panel-title">Startup &amp; Behavior</div>
+            <div class="switch-list">
+              <label class="switch-row">
+                <div>
+                  <div class="sw-title">Run on startup</div>
+                  <div class="sw-sub">Automatically launch Qdek when you sign in to Windows.</div>
+                </div>
+                <input type="checkbox" class="toggle" id="sys-startup" />
+              </label>
+              <label class="switch-row">
+                <div>
+                  <div class="sw-title">Start minimized to tray</div>
+                  <div class="sw-sub">Open silently in the notification area instead of showing the window.</div>
+                </div>
+                <input type="checkbox" class="toggle" id="sys-minimized" />
+              </label>
+              <div class="setting-select-row">
+                <div>
+                  <div class="sw-title">When closing the window</div>
+                  <div class="sw-sub">Choose what happens when you click the close button.</div>
+                </div>
+                <select id="sys-close-action">
+                  <option value="ask">Always ask</option>
+                  <option value="tray">Keep in background</option>
+                  <option value="quit">Close fully</option>
+                </select>
+              </div>
+              <label class="switch-row">
+                <div>
+                  <div class="sw-title">On-screen adjustment indicator</div>
+                  <div class="sw-sub">Minimal click-through pill when sliding volume, brightness, or media.</div>
+                </div>
+                <input type="checkbox" class="toggle" id="sys-osd" />
+              </label>
+              <label class="switch-row">
+                <div>
+                  <div class="sw-title">Calibration trail on trackpad mirror</div>
+                  <div class="sw-sub">Show a subtle fading path while calibrating the seams.</div>
+                </div>
+                <input type="checkbox" class="toggle" id="sys-trails" />
+              </label>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">Connected Touchpad</div>
+            <div class="telemetry-table" id="telemetry-table"></div>
+
+            <div class="system-actions">
+              <button class="btn secondary" id="btn-open-config">Open Config Folder</button>
+              <button class="btn ghost" id="btn-reset-all">Reset Defaults</button>
+              <button class="btn danger" id="btn-quit">Quit App</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: ABOUT -->
+      <section class="view" id="view-about">
+        <header class="view-header">
+          <div>
+            <h1>About</h1>
+            <p class="subtitle">Project information and how to contribute.</p>
+          </div>
+        </header>
+
+        <div class="panel about-card">
+          <div class="about-hero">
+            <img src="qdek-logo.png" alt="Qdek logo" class="about-logo" />
+            <div class="about-title-block">
+              <div class="about-name">Qdek</div>
+              <div class="about-meta">
+                <span class="mono">v 1.0</span>
+                <span class="about-sep">·</span>
+                <span>Built by Syed Mehsher</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="about-tagline">Qdek turns your trackpad edges into a quick deck. Hold a key, slide an edge, done.</p>
+
+          <p class="about-copy">
+            Contributions are welcome. If you would like to improve Qdek, please open an issue to discuss your idea, or fork the repository and submit a pull request. Bug reports, feature suggestions, documentation improvements, and testing on different Windows laptops are especially appreciated. If Qdek is useful to you, please star the repository and follow the project for updates.
+          </p>
+
+          <div class="about-footer">
+            <span class="about-gh-label">GitHub</span>
+            <a href="https://github.com/mehsher/qdek" class="about-link mono" id="about-github-link">github.com/mehsher/qdek</a>
+          </div>
+
+          <div class="about-feedback-row">
+            <button class="btn ghost btn-works" id="btn-feedback-works" type="button" aria-label="It works for me">
+              <span class="works-label">It works for me</span>
+              <span class="works-icons" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                  <path d="M12 2.5l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.39l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.5z" />
+                </svg>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                  <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
+                </svg>
+              </span>
+            </button>
+            <button class="btn ghost btn-feedback" id="btn-feedback-bug" type="button">Report a problem</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Close Confirmation Modal -->
+  <div class="modal-backdrop hidden" id="close-modal" role="dialog" aria-modal="true" aria-labelledby="close-modal-title">
+    <div class="modal-card">
+      <div class="modal-title" id="close-modal-title">Close Qdek?</div>
+      <p class="modal-desc">Choose whether to keep Qdek running quietly in the system tray so your edge controls stay active, or close the app completely.</p>
+      <div class="modal-feedback-row">
+        <button class="btn ghost btn-works btn-feedback-sm" id="btn-close-works" type="button" aria-label="It works for me">
+          <span class="works-label">It works for me</span>
+          <span class="works-icons" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
+              <path d="M12 2.5l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.39l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.5z" />
+            </svg>
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
+            </svg>
+          </span>
+        </button>
+        <button class="btn ghost btn-feedback btn-feedback-sm" id="btn-close-bug" type="button">Report a problem</button>
+      </div>
+      <label class="modal-check-row">
+        <input type="checkbox" class="modal-checkbox" id="close-never-ask" />
+        <span>Never show again</span>
+      </label>
+      <div class="modal-actions">
+        <button class="btn ghost" id="btn-close-cancel">Cancel</button>
+        <button class="btn danger" id="btn-close-quit">Close Fully</button>
+        <button class="btn primary" id="btn-close-bg">Keep in Background</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimal Toast -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+name: Bug report
+description: Report a problem or crash with Qdek on your Windows laptop
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue with Qdek! If you clicked **Report a problem** inside Qdek, your diagnostic report is already on your clipboard—just paste it into the box below.
+
+  - type: input
+    id: laptop_model
+    attributes:
+      label: Laptop model
+      description: Manufacturer and model (e.g., Dell XPS 13 9315, Lenovo ThinkPad X1 Carbon)
+      placeholder: e.g., HP Pavilion 15
+    validations:
+      required: true
+
+  - type: input
+    id: windows_version
+    attributes:
+      label: Windows version
+      description: Windows version and build number
+      placeholder: e.g., Windows 11 24H2 (Build 26100.xxxx)
+    validations:
+      required: false
+
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: What happened
+      description: Describe the problem clearly
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      description: What you expected Qdek to do instead
+    validations:
+      required: false
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Short list of steps to reproduce the issue
+      placeholder: |
+        1. Hold Left Ctrl
+        2. Slide along the ... edge
+        3. ...
+    validations:
+      required: false
+
+  - type: textarea
+    id: diagnostic_report
+    attributes:
+      label: Diagnostic report
+      description: Paste the diagnostic report copied from Qdek (contains no username, file paths, or serial numbers)
+      render: text
+    validations:
+      required: true

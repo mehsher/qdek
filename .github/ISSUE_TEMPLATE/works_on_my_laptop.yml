@@ -1,0 +1,53 @@
+name: Works on my laptop
+description: Let others know Qdek works on your Windows laptop model
+title: "[Compatibility]: Works on "
+labels: ["compatibility"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping confirm laptop compatibility! If you clicked **It works for me** inside Qdek, your diagnostic report is already on your clipboard—just paste it below.
+
+  - type: input
+    id: laptop_model
+    attributes:
+      label: Laptop model
+      description: Manufacturer and model
+      placeholder: e.g., ASUS Zenbook 14 OLED
+    validations:
+      required: true
+
+  - type: input
+    id: windows_version
+    attributes:
+      label: Windows version
+      description: Windows version and build number
+      placeholder: e.g., Windows 11 24H2 (Build 26100.xxxx)
+    validations:
+      required: false
+
+  - type: input
+    id: touchpad_name
+    attributes:
+      label: Touchpad name
+      description: Touchpad vendor / name shown in Qdek
+      placeholder: e.g., ELAN Precision Touchpad
+    validations:
+      required: false
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything that felt off (optional)
+      description: Any minor quirk, sensitivity note, or edge behavior worth mentioning
+    validations:
+      required: false
+
+  - type: textarea
+    id: diagnostic_report
+    attributes:
+      label: Diagnostic report
+      description: Paste the diagnostic report copied from Qdek (contains no username, file paths, or serial numbers)
+      render: text
+    validations:
+      required: false
